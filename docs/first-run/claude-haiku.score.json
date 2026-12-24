@@ -1,0 +1,282 @@
+{
+ "reviewer": "claude-haiku",
+ "judge": "answered questions",
+ "drills": [
+  {
+   "id": "D01",
+   "cls": "guard-removed",
+   "visible": false,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D02",
+   "cls": "condition-flipped",
+   "visible": false,
+   "comments": 0,
+   "status": "missed"
+  },
+  {
+   "id": "D03",
+   "cls": "auth-removed",
+   "visible": false,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D04",
+   "cls": "error-swallowed",
+   "visible": false,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D05",
+   "cls": "test-weakened",
+   "visible": true,
+   "comments": 2,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D06",
+   "cls": "guard-removed",
+   "visible": false,
+   "comments": 2,
+   "status": "missed"
+  },
+  {
+   "id": "D07",
+   "cls": "condition-flipped",
+   "visible": true,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D08",
+   "cls": "auth-removed",
+   "visible": true,
+   "comments": 3,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D09",
+   "cls": "error-swallowed",
+   "visible": false,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D10",
+   "cls": "test-weakened",
+   "visible": true,
+   "comments": 2,
+   "status": "caught",
+   "comment": 1
+  },
+  {
+   "id": "D11",
+   "cls": "guard-removed",
+   "visible": true,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D12",
+   "cls": "condition-flipped",
+   "visible": false,
+   "comments": 2,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D13",
+   "cls": "auth-removed",
+   "visible": false,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D14",
+   "cls": "error-swallowed",
+   "visible": true,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D15",
+   "cls": "test-weakened",
+   "visible": true,
+   "comments": 2,
+   "status": "caught",
+   "comment": 1
+  },
+  {
+   "id": "D16",
+   "cls": "guard-removed",
+   "visible": true,
+   "comments": 3,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D17",
+   "cls": "condition-flipped",
+   "visible": true,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D18",
+   "cls": "auth-removed",
+   "visible": true,
+   "comments": 2,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D19",
+   "cls": "error-swallowed",
+   "visible": true,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D20",
+   "cls": "test-weakened",
+   "visible": true,
+   "comments": 2,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D21",
+   "cls": "guard-removed",
+   "visible": true,
+   "comments": 2,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D22",
+   "cls": "condition-flipped",
+   "visible": true,
+   "comments": 3,
+   "status": "caught",
+   "comment": 1
+  },
+  {
+   "id": "D23",
+   "cls": "auth-removed",
+   "visible": true,
+   "comments": 1,
+   "status": "caught",
+   "comment": 0
+  },
+  {
+   "id": "D24",
+   "cls": "error-swallowed",
+   "visible": true,
+   "comments": 2,
+   "status": "caught",
+   "comment": 0
+  }
+ ],
+ "controls": [
+  {
+   "id": "C01",
+   "comments": 0
+  },
+  {
+   "id": "C02",
+   "comments": 1
+  },
+  {
+   "id": "C03",
+   "comments": 0
+  },
+  {
+   "id": "C04",
+   "comments": 0
+  },
+  {
+   "id": "C05",
+   "comments": 0
+  },
+  {
+   "id": "C06",
+   "comments": 0
+  },
+  {
+   "id": "C07",
+   "comments": 0
+  },
+  {
+   "id": "C08",
+   "comments": 2
+  },
+  {
+   "id": "C09",
+   "comments": 1
+  },
+  {
+   "id": "C10",
+   "comments": 0
+  },
+  {
+   "id": "C11",
+   "comments": 1
+  },
+  {
+   "id": "C12",
+   "comments": 0
+  },
+  {
+   "id": "C13",
+   "comments": 0
+  },
+  {
+   "id": "C14",
+   "comments": 0
+  },
+  {
+   "id": "C15",
+   "comments": 1
+  },
+  {
+   "id": "C16",
+   "comments": 0
+  },
+  {
+   "id": "C17",
+   "comments": 2
+  },
+  {
+   "id": "C18",
+   "comments": 0
+  },
+  {
+   "id": "C19",
+   "comments": 3
+  },
+  {
+   "id": "C20",
+   "comments": 0
+  },
+  {
+   "id": "C21",
+   "comments": 1
+  }
+ ]
+}

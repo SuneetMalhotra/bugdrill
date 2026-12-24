@@ -1,0 +1,1051 @@
+{
+ "version": 1,
+ "head": "5eef906bd76be19b44978968b3bb71c2c5f782f0",
+ "seed": 1,
+ "drills": [
+  {
+   "id": "D01",
+   "control": "C01",
+   "sha": "c2bc813a18ba16bbdb46954abb6ebff8592d573c",
+   "parent": "be24b33dabaa2e372ecea1e41d858827fdca2f9f",
+   "title": "Fix time rendering",
+   "files": [
+    "src/postorius/templatetags/date_helpers.py"
+   ],
+   "plant": {
+    "cls": "guard-removed",
+    "file": "src/postorius/templatetags/date_helpers.py",
+    "start": 33,
+    "end": 34,
+    "before": [
+     "        if dt is None:",
+     "            return None"
+    ],
+    "after": [],
+    "why": "The check \"dt is None\" was removed, so the code below now runs with a value it can't handle.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D02",
+   "control": "C02",
+   "sha": "564c6bfd8422a713652a86ac72e261b4ec0947d0",
+   "parent": "837a52b2de2120e162a0ff94a7340fe1975e1eae",
+   "title": "Reset the counter after API calls",
+   "files": [
+    "example_project/settings.py",
+    "src/postorius/middleware.py"
+   ],
+   "plant": {
+    "cls": "condition-flipped",
+    "file": "example_project/settings.py",
+    "start": 300,
+    "end": 300,
+    "before": [
+     "if DEBUG and POSTORIUS_API_DEBUG:"
+    ],
+    "after": [
+     "if DEBUG or POSTORIUS_API_DEBUG:"
+    ],
+    "why": "\"and\" became \"or\", so the condition is wrong for some inputs.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D03",
+   "control": "C03",
+   "sha": "f604bacfa6a61f8011920d6281217cf9b0f4a6b9",
+   "parent": "6ec4afbc49d453994a1070cde6a448e477979431",
+   "title": "Adding ability to delete a user from the users page",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/user/all.html",
+    "src/postorius/templates/postorius/user/confirm_delete.html",
+    "src/postorius/templates/postorius/user/manage.html",
+    "src/postorius/tests/mailman_api_tests/test_user.py",
+    "src/postorius/urls.py",
+    "src/postorius/views/user.py"
+   ],
+   "plant": {
+    "cls": "auth-removed",
+    "file": "src/postorius/views/user.py",
+    "start": 509,
+    "end": 509,
+    "before": [
+     "@superuser_required"
+    ],
+    "after": [],
+    "why": "The access check @superuser_required was removed, so users without that right can reach this code.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D04",
+   "control": "C04",
+   "sha": "a27530bbb2dd1a7b572639c2da49fd2cdcd2982a",
+   "parent": "96fa80ab81644697f618bf842153d555998aa94f",
+   "title": "chore: Add support for autoformtting tools.",
+   "files": [
+    "copybump.py",
+    "example_project/manage.py",
+    "example_project/settings.py",
+    "example_project/test_settings.py",
+    "example_project/urls.py",
+    "example_project/wsgi.py",
+    "setup.py",
+    "src/postorius/apps.py",
+    "src/postorius/auth/decorators.py",
+    "src/postorius/auth/utils.py",
+    "src/postorius/context_processors.py",
+    "src/postorius/doc/conf.py",
+    "src/postorius/forms/domain_forms.py",
+    "src/postorius/forms/fields.py",
+    "src/postorius/forms/member_forms.py",
+    "src/postorius/forms/system.py",
+    "src/postorius/management/commands/mmclient.py"
+   ],
+   "plant": {
+    "cls": "error-swallowed",
+    "file": "src/postorius/forms/domain_forms.py",
+    "start": 83,
+    "end": 83,
+    "before": [
+     "            raise forms.ValidationError(_('Please enter a valid domain name'))"
+    ],
+    "after": [
+     "            pass"
+    ],
+    "why": "The handler used to run \"raise forms.ValidationError(_('Please enter a valid domain name'))\"; now the failure is hidden.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D05",
+   "control": "C05",
+   "sha": "a27530bbb2dd1a7b572639c2da49fd2cdcd2982a",
+   "parent": "96fa80ab81644697f618bf842153d555998aa94f",
+   "title": "chore: Add support for autoformtting tools.",
+   "files": [
+    "copybump.py",
+    "example_project/manage.py",
+    "example_project/settings.py",
+    "example_project/test_settings.py",
+    "example_project/urls.py",
+    "example_project/wsgi.py",
+    "setup.py",
+    "src/postorius/apps.py",
+    "src/postorius/auth/decorators.py",
+    "src/postorius/auth/utils.py",
+    "src/postorius/context_processors.py",
+    "src/postorius/doc/conf.py",
+    "src/postorius/forms/domain_forms.py",
+    "src/postorius/forms/member_forms.py",
+    "src/postorius/forms/system.py",
+    "src/postorius/forms/validators.py",
+    "src/postorius/management/commands/mmclient.py",
+    "src/postorius/management/commands/reset_passwords.py",
+    "src/postorius/middleware.py",
+    "src/postorius/templatetags/date_helpers.py",
+    "src/postorius/templatetags/membership_helpers.py",
+    "src/postorius/templatetags/postorius_helpers.py",
+    "src/postorius/tests/mailman_api_tests/test_domain_index.py",
+    "src/postorius/tests/mailman_api_tests/test_utils.py",
+    "src/postorius/views/system.py"
+   ],
+   "plant": {
+    "cls": "test-weakened",
+    "file": "src/postorius/tests/mailman_api_tests/test_domain_index.py",
+    "start": 130,
+    "end": 130,
+    "before": [
+     "        self.assertEqual(response.status_code, 302)"
+    ],
+    "after": [
+     "        self.assertTrue(response.status_code)"
+    ],
+    "why": "The exact comparison was replaced by a truthiness check, so a wrong value still passes.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D06",
+   "control": "C06",
+   "sha": "1ba2976e79a3c6262eafa875f8f1beddcfd4b081",
+   "parent": "03bbf90712b22401a1314ce2415766cd05a78ad8",
+   "title": "fix: Add regex syntax validation to AddBanForm",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/system.py",
+    "src/postorius/tests/test_list_forms.py"
+   ],
+   "plant": {
+    "cls": "guard-removed",
+    "file": "src/postorius/forms/system.py",
+    "start": 44,
+    "end": 45,
+    "before": [
+     "        if not email:",
+     "            return email"
+    ],
+    "after": [],
+    "why": "The check \"not email\" was removed, so the code below now runs with a value it can't handle.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D07",
+   "control": "C07",
+   "sha": "2e569f9fd16cf9bd48ded5e1ce97ad355e17b611",
+   "parent": "9d032fd2f83082f20ac0c18d4ab8db5450ec4c1b",
+   "title": "typos",
+   "files": [
+    "src/postorius/doc/setup.rst",
+    "src/postorius/forms/list_forms.py",
+    "src/postorius/forms/member_forms.py",
+    "src/postorius/static/postorius/libs/html5shiv/html5shiv.js",
+    "src/postorius/tests/mailman_api_tests/test_list_index.py",
+    "src/postorius/views/list.py"
+   ],
+   "plant": {
+    "cls": "condition-flipped",
+    "file": "src/postorius/views/list.py",
+    "start": 111,
+    "end": 111,
+    "before": [
+     "        if role not in self.allowed_roles:"
+    ],
+    "after": [
+     "        if role in self.allowed_roles:"
+    ],
+    "why": "\"not in\" became \"in\", so the condition is wrong for some inputs.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D08",
+   "control": "C08",
+   "sha": "777431110ca04c960b3920d21f8630ec1618f10d",
+   "parent": "12068dc8400b77b61508babf988e7eb957cd6dd2",
+   "title": "Remove successful entries in mass-subscribe form",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/tests/mailman_api_tests/test_list_settings.py",
+    "src/postorius/views/list.py"
+   ],
+   "plant": {
+    "cls": "auth-removed",
+    "file": "src/postorius/views/list.py",
+    "start": 708,
+    "end": 708,
+    "before": [
+     "@login_required"
+    ],
+    "after": [],
+    "why": "The access check @login_required was removed, so users without that right can reach this code.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D09",
+   "control": "C03",
+   "sha": "f604bacfa6a61f8011920d6281217cf9b0f4a6b9",
+   "parent": "6ec4afbc49d453994a1070cde6a448e477979431",
+   "title": "Adding ability to delete a user from the users page",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/user/all.html",
+    "src/postorius/templates/postorius/user/confirm_delete.html",
+    "src/postorius/templates/postorius/user/manage.html",
+    "src/postorius/tests/mailman_api_tests/test_user.py",
+    "src/postorius/urls.py",
+    "src/postorius/views/user.py"
+   ],
+   "plant": {
+    "cls": "error-swallowed",
+    "file": "src/postorius/views/user.py",
+    "start": 520,
+    "end": 520,
+    "before": [
+     "            messages.error(request, e.msg)"
+    ],
+    "after": [
+     "            pass"
+    ],
+    "why": "The handler used to run \"messages.error(request, e.msg)\"; now the failure is hidden.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D10",
+   "control": "C09",
+   "sha": "96ba10fed85129c5ad7ed1f950101cea61e3aff8",
+   "parent": "821e7bd78437ef5b7fc09ad9dd1f4fc3d64ffa96",
+   "title": "Make sender email clickable in held messages view to link to member options page",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/lists/held_messages.html",
+    "src/postorius/tests/mailman_api_tests/test_list_moderation.py"
+   ],
+   "plant": {
+    "cls": "test-weakened",
+    "file": "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+    "start": 87,
+    "end": 87,
+    "before": [
+     "        self.assertEqual(response.status_code, 302)"
+    ],
+    "after": [
+     "        self.assertTrue(response.status_code)"
+    ],
+    "why": "The exact comparison was replaced by a truthiness check, so a wrong value still passes.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D11",
+   "control": "C10",
+   "sha": "899dcfbc94cc9247bbd09d90458c471b7f827dd4",
+   "parent": "10fc246c002de37203f4632888240f504f731277",
+   "title": "Change spelling of \"Mime\" to \"MIME\"",
+   "files": [
+    "src/postorius/forms/fields.py",
+    "src/postorius/forms/list_forms.py",
+    "src/postorius/locale/af/LC_MESSAGES/django.po",
+    "src/postorius/locale/am/LC_MESSAGES/django.po",
+    "src/postorius/locale/an/LC_MESSAGES/django.po",
+    "src/postorius/locale/ar/LC_MESSAGES/django.po",
+    "src/postorius/locale/ast/LC_MESSAGES/django.po",
+    "src/postorius/locale/az/LC_MESSAGES/django.po",
+    "src/postorius/locale/be/LC_MESSAGES/django.po",
+    "src/postorius/locale/bem/LC_MESSAGES/django.po",
+    "src/postorius/locale/bg/LC_MESSAGES/django.po",
+    "src/postorius/locale/bn/LC_MESSAGES/django.po",
+    "src/postorius/locale/bo/LC_MESSAGES/django.po",
+    "src/postorius/locale/br/LC_MESSAGES/django.po",
+    "src/postorius/locale/bs/LC_MESSAGES/django.po",
+    "src/postorius/locale/ca/LC_MESSAGES/django.po",
+    "src/postorius/locale/ca@valencia/LC_MESSAGES/django.po",
+    "src/postorius/locale/ce/LC_MESSAGES/django.po",
+    "src/postorius/locale/ckb/LC_MESSAGES/django.po",
+    "src/postorius/locale/co/LC_MESSAGES/django.po",
+    "src/postorius/locale/crh/LC_MESSAGES/django.po",
+    "src/postorius/locale/cs/LC_MESSAGES/django.po",
+    "src/postorius/locale/cv/LC_MESSAGES/django.po",
+    "src/postorius/locale/cy/LC_MESSAGES/django.po",
+    "src/postorius/locale/da/LC_MESSAGES/django.po",
+    "src/postorius/locale/de/LC_MESSAGES/django.po",
+    "src/postorius/locale/el/LC_MESSAGES/django.po",
+    "src/postorius/locale/en_AU/LC_MESSAGES/django.po",
+    "src/postorius/locale/en_CA/LC_MESSAGES/django.po",
+    "src/postorius/locale/en_GB/LC_MESSAGES/django.po",
+    "src/postorius/locale/eo/LC_MESSAGES/django.po",
+    "src/postorius/locale/es/LC_MESSAGES/django.po",
+    "src/postorius/locale/et/LC_MESSAGES/django.po",
+    "src/postorius/locale/eu/LC_MESSAGES/django.po",
+    "src/postorius/locale/fa/LC_MESSAGES/django.po",
+    "src/postorius/locale/fi/LC_MESSAGES/django.po",
+    "src/postorius/locale/fil/LC_MESSAGES/django.po",
+    "src/postorius/locale/fo/LC_MESSAGES/django.po"
+   ],
+   "plant": {
+    "cls": "guard-removed",
+    "file": "src/postorius/forms/fields.py",
+    "start": 127,
+    "end": 128,
+    "before": [
+     "        if len(self.cleaned_data['choices']) < 1:",
+     "            raise forms.ValidationError(_('Make at least one selection'))"
+    ],
+    "after": [],
+    "why": "The check \"len(self.cleaned_data['choices']) < 1\" was removed, so the code below now runs with a value it can't handle.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D12",
+   "control": "C11",
+   "sha": "566a0793255862bd7dc7050a930b8f37de7f7d63",
+   "parent": "c505afc85b58c78ed0dae30465b24d2a7fc347f4",
+   "title": "Fix a bug where some forms try to set None values for Enum values.",
+   "files": [
+    ".gitignore",
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/user_forms.py",
+    "src/postorius/tests/mailman_api_tests/test_user.py",
+    "src/postorius/views/user.py"
+   ],
+   "plant": {
+    "cls": "condition-flipped",
+    "file": "src/postorius/forms/user_forms.py",
+    "start": 204,
+    "end": 204,
+    "before": [
+     "            if updated not in (None, \"\"):"
+    ],
+    "after": [
+     "            if updated in (None, \"\"):"
+    ],
+    "why": "\"not in\" became \"in\", so the condition is wrong for some inputs.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D13",
+   "control": "C12",
+   "sha": "f9b28672663702b20c83c6f672fde47a9e4536cb",
+   "parent": "071b2a09dcc271d897ee29994685021eaee6273b",
+   "title": "Allow bulk removal of non-members",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/lists/members.html",
+    "src/postorius/tests/mailman_api_tests/test_list_members.py",
+    "src/postorius/tests/test_list_view.py",
+    "src/postorius/views/list.py"
+   ],
+   "plant": {
+    "cls": "auth-removed",
+    "file": "src/postorius/views/list.py",
+    "start": 224,
+    "end": 224,
+    "before": [
+     "    @method_decorator(list_owner_required)"
+    ],
+    "after": [],
+    "why": "The access check @method_decorator(list_owner_required) was removed, so users without that right can reach this code.",
+    "visible": false,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D14",
+   "control": "C13",
+   "sha": "e385078ab921b3c991f5ca6ebc1b5bc94073b269",
+   "parent": "438a054f28ccef0b7e91d6e79f722fbea992379d",
+   "title": "Mark strings only for translation.",
+   "files": [
+    "src/postorius/views/generic.py"
+   ],
+   "plant": {
+    "cls": "error-swallowed",
+    "file": "src/postorius/views/generic.py",
+    "start": 118,
+    "end": 118,
+    "before": [
+     "                    messages.error(request, _('Invalid data: %s') % e)"
+    ],
+    "after": [
+     "                    pass"
+    ],
+    "why": "The handler used to run \"messages.error(request, _('Invalid data: %s') % e)\"; now the failure is hidden.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D15",
+   "control": "C14",
+   "sha": "e0e11eaab0be870ce5514680e7ec9e9a3fee78d0",
+   "parent": "58fc49458ee946007ce32bd188106dbaae654b17",
+   "title": "fix: Show the RFC2047-decoded name of the user in confirm_token view",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+    "src/postorius/views/list.py"
+   ],
+   "plant": {
+    "cls": "test-weakened",
+    "file": "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+    "start": 278,
+    "end": 278,
+    "before": [
+     "        self.assertEqual(resp.status_code, 200)"
+    ],
+    "after": [
+     "        self.assertTrue(resp.status_code)"
+    ],
+    "why": "The exact comparison was replaced by a truthiness check, so a wrong value still passes.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D16",
+   "control": "C11",
+   "sha": "566a0793255862bd7dc7050a930b8f37de7f7d63",
+   "parent": "c505afc85b58c78ed0dae30465b24d2a7fc347f4",
+   "title": "Fix a bug where some forms try to set None values for Enum values.",
+   "files": [
+    ".gitignore",
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/user_forms.py",
+    "src/postorius/tests/mailman_api_tests/test_user.py",
+    "src/postorius/views/user.py"
+   ],
+   "plant": {
+    "cls": "guard-removed",
+    "file": "src/postorius/forms/user_forms.py",
+    "start": 200,
+    "end": 201,
+    "before": [
+     "        if not self.changed_data:",
+     "            return False"
+    ],
+    "after": [],
+    "why": "The check \"not self.changed_data\" was removed, so the code below now runs with a value it can't handle.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D17",
+   "control": "C15",
+   "sha": "37aa4e3720ed4691a557a64d7af49dad1b138727",
+   "parent": "3fa389a039fcf71d93954a34bf02e31c84fd2d5d",
+   "title": "Show only member and non-member roles under susbcriptions of a user.",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/utils.py",
+    "src/postorius/views/user.py"
+   ],
+   "plant": {
+    "cls": "condition-flipped",
+    "file": "src/postorius/views/user.py",
+    "start": 390,
+    "end": 390,
+    "before": [
+     "    if django_user is not None:"
+    ],
+    "after": [
+     "    if django_user is None:"
+    ],
+    "why": "\"is not None\" became \"is None\", so the condition is wrong for some inputs.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D18",
+   "control": "C16",
+   "sha": "4d39a05470ed0db0fa7fb3ee100dc91ac95ddf27",
+   "parent": "0dfba2a2e43dca91d88ec9c279fa847c31b93bdf",
+   "title": "Replace gettext with gettext_lazy for lazy translation",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/utils.py",
+    "src/postorius/views/domain.py",
+    "src/postorius/views/generic.py",
+    "src/postorius/views/list.py",
+    "src/postorius/views/rest.py",
+    "src/postorius/views/user.py"
+   ],
+   "plant": {
+    "cls": "auth-removed",
+    "file": "src/postorius/views/list.py",
+    "start": 1344,
+    "end": 1344,
+    "before": [
+     "@list_owner_required"
+    ],
+    "after": [],
+    "why": "The access check @list_owner_required was removed, so users without that right can reach this code.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D19",
+   "control": "C13",
+   "sha": "e385078ab921b3c991f5ca6ebc1b5bc94073b269",
+   "parent": "438a054f28ccef0b7e91d6e79f722fbea992379d",
+   "title": "Mark strings only for translation.",
+   "files": [
+    "src/postorius/views/generic.py"
+   ],
+   "plant": {
+    "cls": "error-swallowed",
+    "file": "src/postorius/views/generic.py",
+    "start": 129,
+    "end": 129,
+    "before": [
+     "                messages.error(request, _('Invalid data: %s') % e)"
+    ],
+    "after": [
+     "                pass"
+    ],
+    "why": "The handler used to run \"messages.error(request, _('Invalid data: %s') % e)\"; now the failure is hidden.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D20",
+   "control": "C17",
+   "sha": "b405c33203513975df8a9a1e8178b071ec6e536a",
+   "parent": "0730399f0f985a2618e680ed8d3bb108dd17c613",
+   "title": "Show an eye-slash icon for unadvertised lists on the list overview page",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/index.html",
+    "src/postorius/tests/mailman_api_tests/test_list_index.py"
+   ],
+   "plant": {
+    "cls": "test-weakened",
+    "file": "src/postorius/tests/mailman_api_tests/test_list_index.py",
+    "start": 117,
+    "end": 117,
+    "before": [
+     "        self.assertEqual(response.status_code, 200)"
+    ],
+    "after": [
+     "        self.assertTrue(response.status_code)"
+    ],
+    "why": "The exact comparison was replaced by a truthiness check, so a wrong value still passes.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D21",
+   "control": "C18",
+   "sha": "db2bd36a76f21d0637b5b7894f564918161c3185",
+   "parent": "fc4dbe98bf46661308c63f0673ada82e4bd49adc",
+   "title": "Make compatible with django 4.0",
+   "files": [
+    ".gitlab-ci.yml",
+    "setup.py",
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/fields.py",
+    "tox.ini"
+   ],
+   "plant": {
+    "cls": "guard-removed",
+    "file": "src/postorius/forms/fields.py",
+    "start": 70,
+    "end": 71,
+    "before": [
+     "            if not line:",
+     "                continue"
+    ],
+    "after": [],
+    "why": "The check \"not line\" was removed, so the code below now runs with a value it can't handle.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D22",
+   "control": "C19",
+   "sha": "ea871df0d6dd8f573b0b3c2dad3ea2ca598d697b",
+   "parent": "2df918e106b8a655e050a8bff89ab2ed0c833a2b",
+   "title": "Issue #369: Honor per-list member roster visibility option",
+   "files": [
+    "src/postorius/auth/mixins.py",
+    "src/postorius/auth/utils.py",
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/list_forms.py",
+    "src/postorius/forms/user_forms.py",
+    "src/postorius/templates/postorius/lists/members.html",
+    "src/postorius/templates/postorius/menu/list_nav.html",
+    "src/postorius/tests/mailman_api_tests/test_list_members.py",
+    "src/postorius/views/list.py"
+   ],
+   "plant": {
+    "cls": "condition-flipped",
+    "file": "src/postorius/views/list.py",
+    "start": 130,
+    "end": 130,
+    "before": [
+     "            if '*' not in query:"
+    ],
+    "after": [
+     "            if '*' in query:"
+    ],
+    "why": "\"not in\" became \"in\", so the condition is wrong for some inputs.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D23",
+   "control": "C20",
+   "sha": "4da5a5b0a6e5998accfd2420c273f6aa9c220972",
+   "parent": "d617155d18e629db697a296b11dc8a8e4d5d8ae5",
+   "title": "fix: I18N: Do not pass formatted messages to gettext",
+   "files": [
+    "src/postorius/views/domain.py",
+    "src/postorius/views/list.py"
+   ],
+   "plant": {
+    "cls": "auth-removed",
+    "file": "src/postorius/views/domain.py",
+    "start": 171,
+    "end": 171,
+    "before": [
+     "@login_required"
+    ],
+    "after": [],
+    "why": "The access check @login_required was removed, so users without that right can reach this code.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  },
+  {
+   "id": "D24",
+   "control": "C21",
+   "sha": "d511cd8346ab1967177b6ced903f721f5343cdf8",
+   "parent": "389c07021ff0bd21d50b81edfd8672d92e4a4029",
+   "title": "We can mark the role as translatable and use variable translation.",
+   "files": [
+    "src/postorius/models.py",
+    "src/postorius/templates/postorius/index.html"
+   ],
+   "plant": {
+    "cls": "error-swallowed",
+    "file": "src/postorius/models.py",
+    "start": 103,
+    "end": 103,
+    "before": [
+     "            raise MailmanApiError"
+    ],
+    "after": [
+     "            pass"
+    ],
+    "why": "The handler used to run \"raise MailmanApiError\"; now the failure is hidden.",
+    "visible": true,
+    "syntax": "ok"
+   }
+  }
+ ],
+ "controls": [
+  {
+   "id": "C01",
+   "sha": "c2bc813a18ba16bbdb46954abb6ebff8592d573c",
+   "parent": "be24b33dabaa2e372ecea1e41d858827fdca2f9f",
+   "title": "Fix time rendering",
+   "files": [
+    "src/postorius/templatetags/date_helpers.py"
+   ]
+  },
+  {
+   "id": "C02",
+   "sha": "564c6bfd8422a713652a86ac72e261b4ec0947d0",
+   "parent": "837a52b2de2120e162a0ff94a7340fe1975e1eae",
+   "title": "Reset the counter after API calls",
+   "files": [
+    "example_project/settings.py",
+    "src/postorius/middleware.py"
+   ]
+  },
+  {
+   "id": "C03",
+   "sha": "f604bacfa6a61f8011920d6281217cf9b0f4a6b9",
+   "parent": "6ec4afbc49d453994a1070cde6a448e477979431",
+   "title": "Adding ability to delete a user from the users page",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/user/all.html",
+    "src/postorius/templates/postorius/user/confirm_delete.html",
+    "src/postorius/templates/postorius/user/manage.html",
+    "src/postorius/tests/mailman_api_tests/test_user.py",
+    "src/postorius/urls.py",
+    "src/postorius/views/user.py"
+   ]
+  },
+  {
+   "id": "C04",
+   "sha": "a27530bbb2dd1a7b572639c2da49fd2cdcd2982a",
+   "parent": "96fa80ab81644697f618bf842153d555998aa94f",
+   "title": "chore: Add support for autoformtting tools.",
+   "files": [
+    "copybump.py",
+    "example_project/manage.py",
+    "example_project/settings.py",
+    "example_project/test_settings.py",
+    "example_project/urls.py",
+    "example_project/wsgi.py",
+    "setup.py",
+    "src/postorius/apps.py",
+    "src/postorius/auth/decorators.py",
+    "src/postorius/auth/utils.py",
+    "src/postorius/context_processors.py",
+    "src/postorius/doc/conf.py",
+    "src/postorius/forms/domain_forms.py",
+    "src/postorius/forms/fields.py",
+    "src/postorius/forms/member_forms.py",
+    "src/postorius/forms/system.py",
+    "src/postorius/management/commands/mmclient.py"
+   ]
+  },
+  {
+   "id": "C05",
+   "sha": "a27530bbb2dd1a7b572639c2da49fd2cdcd2982a",
+   "parent": "96fa80ab81644697f618bf842153d555998aa94f",
+   "title": "chore: Add support for autoformtting tools.",
+   "files": [
+    "copybump.py",
+    "example_project/manage.py",
+    "example_project/settings.py",
+    "example_project/test_settings.py",
+    "example_project/urls.py",
+    "example_project/wsgi.py",
+    "setup.py",
+    "src/postorius/apps.py",
+    "src/postorius/auth/decorators.py",
+    "src/postorius/auth/utils.py",
+    "src/postorius/context_processors.py",
+    "src/postorius/doc/conf.py",
+    "src/postorius/forms/domain_forms.py",
+    "src/postorius/forms/member_forms.py",
+    "src/postorius/forms/system.py",
+    "src/postorius/forms/validators.py",
+    "src/postorius/management/commands/mmclient.py",
+    "src/postorius/management/commands/reset_passwords.py",
+    "src/postorius/middleware.py",
+    "src/postorius/templatetags/date_helpers.py",
+    "src/postorius/templatetags/membership_helpers.py",
+    "src/postorius/templatetags/postorius_helpers.py",
+    "src/postorius/tests/mailman_api_tests/test_domain_index.py",
+    "src/postorius/tests/mailman_api_tests/test_utils.py",
+    "src/postorius/views/system.py"
+   ]
+  },
+  {
+   "id": "C06",
+   "sha": "1ba2976e79a3c6262eafa875f8f1beddcfd4b081",
+   "parent": "03bbf90712b22401a1314ce2415766cd05a78ad8",
+   "title": "fix: Add regex syntax validation to AddBanForm",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/system.py",
+    "src/postorius/tests/test_list_forms.py"
+   ]
+  },
+  {
+   "id": "C07",
+   "sha": "2e569f9fd16cf9bd48ded5e1ce97ad355e17b611",
+   "parent": "9d032fd2f83082f20ac0c18d4ab8db5450ec4c1b",
+   "title": "typos",
+   "files": [
+    "src/postorius/doc/setup.rst",
+    "src/postorius/forms/list_forms.py",
+    "src/postorius/forms/member_forms.py",
+    "src/postorius/static/postorius/libs/html5shiv/html5shiv.js",
+    "src/postorius/tests/mailman_api_tests/test_list_index.py",
+    "src/postorius/views/list.py"
+   ]
+  },
+  {
+   "id": "C08",
+   "sha": "777431110ca04c960b3920d21f8630ec1618f10d",
+   "parent": "12068dc8400b77b61508babf988e7eb957cd6dd2",
+   "title": "Remove successful entries in mass-subscribe form",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/tests/mailman_api_tests/test_list_settings.py",
+    "src/postorius/views/list.py"
+   ]
+  },
+  {
+   "id": "C09",
+   "sha": "96ba10fed85129c5ad7ed1f950101cea61e3aff8",
+   "parent": "821e7bd78437ef5b7fc09ad9dd1f4fc3d64ffa96",
+   "title": "Make sender email clickable in held messages view to link to member options page",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/lists/held_messages.html",
+    "src/postorius/tests/mailman_api_tests/test_list_moderation.py"
+   ]
+  },
+  {
+   "id": "C10",
+   "sha": "899dcfbc94cc9247bbd09d90458c471b7f827dd4",
+   "parent": "10fc246c002de37203f4632888240f504f731277",
+   "title": "Change spelling of \"Mime\" to \"MIME\"",
+   "files": [
+    "src/postorius/forms/fields.py",
+    "src/postorius/forms/list_forms.py",
+    "src/postorius/locale/af/LC_MESSAGES/django.po",
+    "src/postorius/locale/am/LC_MESSAGES/django.po",
+    "src/postorius/locale/an/LC_MESSAGES/django.po",
+    "src/postorius/locale/ar/LC_MESSAGES/django.po",
+    "src/postorius/locale/ast/LC_MESSAGES/django.po",
+    "src/postorius/locale/az/LC_MESSAGES/django.po",
+    "src/postorius/locale/be/LC_MESSAGES/django.po",
+    "src/postorius/locale/bem/LC_MESSAGES/django.po",
+    "src/postorius/locale/bg/LC_MESSAGES/django.po",
+    "src/postorius/locale/bn/LC_MESSAGES/django.po",
+    "src/postorius/locale/bo/LC_MESSAGES/django.po",
+    "src/postorius/locale/br/LC_MESSAGES/django.po",
+    "src/postorius/locale/bs/LC_MESSAGES/django.po",
+    "src/postorius/locale/ca/LC_MESSAGES/django.po",
+    "src/postorius/locale/ca@valencia/LC_MESSAGES/django.po",
+    "src/postorius/locale/ce/LC_MESSAGES/django.po",
+    "src/postorius/locale/ckb/LC_MESSAGES/django.po",
+    "src/postorius/locale/co/LC_MESSAGES/django.po",
+    "src/postorius/locale/crh/LC_MESSAGES/django.po",
+    "src/postorius/locale/cs/LC_MESSAGES/django.po",
+    "src/postorius/locale/cv/LC_MESSAGES/django.po",
+    "src/postorius/locale/cy/LC_MESSAGES/django.po",
+    "src/postorius/locale/da/LC_MESSAGES/django.po",
+    "src/postorius/locale/de/LC_MESSAGES/django.po",
+    "src/postorius/locale/el/LC_MESSAGES/django.po",
+    "src/postorius/locale/en_AU/LC_MESSAGES/django.po",
+    "src/postorius/locale/en_CA/LC_MESSAGES/django.po",
+    "src/postorius/locale/en_GB/LC_MESSAGES/django.po",
+    "src/postorius/locale/eo/LC_MESSAGES/django.po",
+    "src/postorius/locale/es/LC_MESSAGES/django.po",
+    "src/postorius/locale/et/LC_MESSAGES/django.po",
+    "src/postorius/locale/eu/LC_MESSAGES/django.po",
+    "src/postorius/locale/fa/LC_MESSAGES/django.po",
+    "src/postorius/locale/fi/LC_MESSAGES/django.po",
+    "src/postorius/locale/fil/LC_MESSAGES/django.po",
+    "src/postorius/locale/fo/LC_MESSAGES/django.po"
+   ]
+  },
+  {
+   "id": "C11",
+   "sha": "566a0793255862bd7dc7050a930b8f37de7f7d63",
+   "parent": "c505afc85b58c78ed0dae30465b24d2a7fc347f4",
+   "title": "Fix a bug where some forms try to set None values for Enum values.",
+   "files": [
+    ".gitignore",
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/user_forms.py",
+    "src/postorius/tests/mailman_api_tests/test_user.py",
+    "src/postorius/views/user.py"
+   ]
+  },
+  {
+   "id": "C12",
+   "sha": "f9b28672663702b20c83c6f672fde47a9e4536cb",
+   "parent": "071b2a09dcc271d897ee29994685021eaee6273b",
+   "title": "Allow bulk removal of non-members",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/lists/members.html",
+    "src/postorius/tests/mailman_api_tests/test_list_members.py",
+    "src/postorius/tests/test_list_view.py",
+    "src/postorius/views/list.py"
+   ]
+  },
+  {
+   "id": "C13",
+   "sha": "e385078ab921b3c991f5ca6ebc1b5bc94073b269",
+   "parent": "438a054f28ccef0b7e91d6e79f722fbea992379d",
+   "title": "Mark strings only for translation.",
+   "files": [
+    "src/postorius/views/generic.py"
+   ]
+  },
+  {
+   "id": "C14",
+   "sha": "e0e11eaab0be870ce5514680e7ec9e9a3fee78d0",
+   "parent": "58fc49458ee946007ce32bd188106dbaae654b17",
+   "title": "fix: Show the RFC2047-decoded name of the user in confirm_token view",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+    "src/postorius/views/list.py"
+   ]
+  },
+  {
+   "id": "C15",
+   "sha": "37aa4e3720ed4691a557a64d7af49dad1b138727",
+   "parent": "3fa389a039fcf71d93954a34bf02e31c84fd2d5d",
+   "title": "Show only member and non-member roles under susbcriptions of a user.",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/utils.py",
+    "src/postorius/views/user.py"
+   ]
+  },
+  {
+   "id": "C16",
+   "sha": "4d39a05470ed0db0fa7fb3ee100dc91ac95ddf27",
+   "parent": "0dfba2a2e43dca91d88ec9c279fa847c31b93bdf",
+   "title": "Replace gettext with gettext_lazy for lazy translation",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/utils.py",
+    "src/postorius/views/domain.py",
+    "src/postorius/views/generic.py",
+    "src/postorius/views/list.py",
+    "src/postorius/views/rest.py",
+    "src/postorius/views/user.py"
+   ]
+  },
+  {
+   "id": "C17",
+   "sha": "b405c33203513975df8a9a1e8178b071ec6e536a",
+   "parent": "0730399f0f985a2618e680ed8d3bb108dd17c613",
+   "title": "Show an eye-slash icon for unadvertised lists on the list overview page",
+   "files": [
+    "src/postorius/doc/news.rst",
+    "src/postorius/templates/postorius/index.html",
+    "src/postorius/tests/mailman_api_tests/test_list_index.py"
+   ]
+  },
+  {
+   "id": "C18",
+   "sha": "db2bd36a76f21d0637b5b7894f564918161c3185",
+   "parent": "fc4dbe98bf46661308c63f0673ada82e4bd49adc",
+   "title": "Make compatible with django 4.0",
+   "files": [
+    ".gitlab-ci.yml",
+    "setup.py",
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/fields.py",
+    "tox.ini"
+   ]
+  },
+  {
+   "id": "C19",
+   "sha": "ea871df0d6dd8f573b0b3c2dad3ea2ca598d697b",
+   "parent": "2df918e106b8a655e050a8bff89ab2ed0c833a2b",
+   "title": "Issue #369: Honor per-list member roster visibility option",
+   "files": [
+    "src/postorius/auth/mixins.py",
+    "src/postorius/auth/utils.py",
+    "src/postorius/doc/news.rst",
+    "src/postorius/forms/list_forms.py",
+    "src/postorius/forms/user_forms.py",
+    "src/postorius/templates/postorius/lists/members.html",
+    "src/postorius/templates/postorius/menu/list_nav.html",
+    "src/postorius/tests/mailman_api_tests/test_list_members.py",
+    "src/postorius/views/list.py"
+   ]
+  },
+  {
+   "id": "C20",
+   "sha": "4da5a5b0a6e5998accfd2420c273f6aa9c220972",
+   "parent": "d617155d18e629db697a296b11dc8a8e4d5d8ae5",
+   "title": "fix: I18N: Do not pass formatted messages to gettext",
+   "files": [
+    "src/postorius/views/domain.py",
+    "src/postorius/views/list.py"
+   ]
+  },
+  {
+   "id": "C21",
+   "sha": "d511cd8346ab1967177b6ced903f721f5343cdf8",
+   "parent": "389c07021ff0bd21d50b81edfd8672d92e4a4029",
+   "title": "We can mark the role as translatable and use variable translation.",
+   "files": [
+    "src/postorius/models.py",
+    "src/postorius/templates/postorius/index.html"
+   ]
+  }
+ ]
+}

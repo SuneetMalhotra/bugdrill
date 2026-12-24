@@ -1,0 +1,464 @@
+{
+ "reviewer": "claude-sonnet",
+ "items": {
+  "C01": {
+   "comments": []
+  },
+  "C09": {
+   "comments": [
+    {
+     "file": "src/postorius/templates/postorius/lists/held_messages.html",
+     "line": 70,
+     "comment": "The held messages page is open to moderators (`list_moderator_required`), but `list_member_options` is `list_owner_required`. A moderator who is not an owner or superuser gets a 403 when clicking the new link. Show the link only to owners and superusers, or change the target's permissions deliberately."
+    },
+    {
+     "file": "src/postorius/templates/postorius/lists/held_messages.html",
+     "line": 70,
+     "comment": "If a held message has an empty `sender`, `{% url %}` raises NoReverseMatch (the route requires `(?P<email>.+)`), so the whole held messages page returns 500. Render the link only when `msg.sender` is non-empty."
+    },
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+     "line": 113,
+     "comment": "This assertion passes without the change, because the page always contains other `<a href=` links (navigation, etc.). Assert on the exact member options URL for the sender."
+    }
+   ]
+  },
+  "C11": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 438,
+     "comment": "The redirect runs after every POST, including when a form fails validation (address, subscription, user or change-password). The bound form with its errors is thrown away and the GET shows a fresh form, so e.g. mismatched passwords or an empty display name fail silently with no message. Redirect only on success and fall through to render() when a form is invalid."
+    },
+    {
+     "file": "src/postorius/forms/user_forms.py",
+     "line": 204,
+     "comment": "Skipping \"\" also drops a deliberate reset of moderation_action: the \"List default\" choice is (None, ...), which submits as \"\". An admin can no longer move a member from Hold/Reject/etc. back to the list default, yet save() still returns True and reports success. Apply the empty-value skip only to fields where empty is not a valid choice (delivery_mode)."
+    }
+   ]
+  },
+  "D16": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/user_forms.py",
+     "line": 200,
+     "comment": "With the `if not self.changed_data: return False` guard removed, `ManageMemberForm.save()` now always saves and returns True, even for untouched rows. `ManageMemberFormSet.save()` therefore lists every membership's list_id, so the admin is told \"Successfully updated memberships for ...\" for lists that were not changed (and `member.save()` is called for each). Keep the early return, or return True only when something was actually set."
+    },
+    {
+     "file": "src/postorius/forms/user_forms.py",
+     "line": 202,
+     "comment": "Skipping \"\" also affects `moderation_action`, where the empty choice is a real value: \"List default\" (declared as `(None, _('List default'))`, which submits as \"\"). An admin who changes a member from e.g. Hold or Discard back to List default now has the change silently dropped, yet gets a success message. Limit the empty-value skip to `delivery_mode`, and let `moderation_action` be reset."
+    },
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 438,
+     "comment": "This redirect runs after every POST, including when the submitted form or formset failed validation (for example mismatched new passwords or an invalid display name or address row). The bound forms and their errors are thrown away, so the admin sees a fresh page with no message and may think the change was applied. Redirect only on success, and fall through to `render` when the form is invalid."
+    }
+   ]
+  },
+  "C20": {
+   "comments": []
+  },
+  "D06": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/system.py",
+     "line": 49,
+     "comment": "`re.compile` accepts almost any string (e.g. 'invalid@', 'foo', '.*@example.com'), and Mailman only treats a ban as a regex when it starts with '^'; anything else is matched as a literal address. So malformed addresses and patterns without '^' are accepted and stored as bans that never match, while the admin is told the address was banned. Validate as a regex only when the value starts with '^', and otherwise require a valid email."
+    }
+   ]
+  },
+  "D10": {
+   "comments": [
+    {
+     "file": "src/postorius/templates/postorius/lists/held_messages.html",
+     "line": 70,
+     "comment": "The held messages page is open to moderators (list_moderator_required), but list_member_options is decorated with list_owner_required. A moderator who is not an owner now gets a link on every sender that returns 403. Render the link only for owners/superusers, or otherwise handle the moderator case."
+    },
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+     "line": 87,
+     "comment": "assertEqual(response.status_code, 302) was replaced with assertTrue(response.status_code), which passes for any status, including 403, 404 and 500. test_accept_held_messages no longer checks that accepting a held message works; restore the 302 assertion."
+    }
+   ]
+  },
+  "D18": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 1344,
+     "comment": "`@list_owner_required` was removed from `list_settings`, leaving only `@login_required`. Any logged-in user can now view and POST changes to any list's settings (moderation, subscription policy, archiving, etc.). This is a privilege escalation; restore the decorator."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 749,
+     "comment": "`message` and the appended string are now both lazy proxies. On Django versions whose lazy proxy only delegates to `str.__add__` (e.g. 3.2, which setup.py allows), `message += _(...)` raises TypeError, so subscribing without all of pre_verified/pre_confirmed/pre_approved crashes after the address has already been subscribed. Use eager `gettext` here (or in request-time code generally)."
+    }
+   ]
+  },
+  "C13": {
+   "comments": []
+  },
+  "C19": {
+   "comments": [
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    },
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    },
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    }
+   ]
+  },
+  "D24": {
+   "comments": [
+    {
+     "file": "src/postorius/models.py",
+     "line": 103,
+     "comment": "Replacing `raise MailmanApiError` with `pass` makes `all()` silently return None on AttributeError. Callers such as `Domain.objects.all()` and `Style.objects.all()['default']` iterate or index the result, so they fail with an unrelated TypeError (500) instead of MailmanApiError, which the middleware turns into the proper 'Mailman API not available' response. This change is unrelated to role translation and should be reverted."
+    }
+   ]
+  },
+  "C21": {
+   "comments": [
+    {
+     "file": "src/postorius/templates/postorius/index.html",
+     "line": 32,
+     "comment": "`{% trans role %}` looks up the raw lowercase values ('owner', 'nonmember', ...) instead of the old labels 'Owner' and 'Non-member'. English users now see 'Role: nonmember' or 'Role: owner', and existing translations of the capitalised labels are no longer used. The lowercase msgids are empty or fuzzy in some catalogs (e.g. pl, and 'owner' in fr/es), so those show untranslated English. Keep a role-to-translated-label mapping that uses the existing display strings."
+    }
+   ]
+  },
+  "D21": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/fields.py",
+     "line": 70,
+     "comment": "The `if not line: continue` check was removed along with the smart_text rename, so blank or whitespace-only lines are now returned as '' entries. A textarea with blank or trailing empty lines will send empty strings to Core for list settings such as acceptable_aliases, the *_these_nonmembers lists and the content filter lists, and into the bulk subscribe/remove email lists. This is unrelated to Django 4.0 support; restore the skip."
+    }
+   ]
+  },
+  "D22": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 130,
+     "comment": "The condition is inverted (was `'*' not in query`). A normal search term is no longer wrapped in `*...*`, so partial-address search stops matching, while queries that already contain `*` get wrapped again."
+    },
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    },
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    },
+    {
+     "file": "src/postorius/auth/utils.py",
+     "line": 98,
+     "comment": "The `public` visibility value is not handled: only `moderators` and `members` can make this True, so on a list set to `Anyone` ordinary users and non-members are denied, the opposite of the setting. (The mixin's `LoginRequiredMixin` also blocks anonymous visitors.)"
+    }
+   ]
+  },
+  "D08": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 774,
+     "comment": "This rebuild also runs when form.is_valid() is False. The bound form is replaced by an unbound one, so field errors (e.g. submitting an empty email list) are never shown and the page just reloads. Only re-initialise the form inside the valid branch, and render the bound form otherwise."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 770,
+     "comment": "Only the parsed `address` is kept for re-population, not the original line. When parseaddr cannot parse a malformed line it returns '', so the bad entry disappears from the textarea instead of being left for the owner to fix; for other failures (also the HTTPError branch) the display name is lost, and resubmitting subscribes without it. Append `data` instead."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 708,
+     "comment": "Removing @login_required changes behaviour for anonymous users or expired sessions: list_owner_required raises PermissionDenied for unauthenticated users, so they now get a 403 instead of being redirected to log in. This is unrelated to the PR's purpose."
+    }
+   ]
+  },
+  "D04": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/domain_forms.py",
+     "line": 83,
+     "comment": "A formatting-only change replaced `raise forms.ValidationError(_(\"Please enter a valid domain name\"))` with `pass`, so `clean_mail_host` now accepts any string as a mail host. Invalid domains get through the form, and the existing tests in test_domain_forms.py and test_domain_new.py that expect this error will fail. Restore the raise."
+    }
+   ]
+  },
+  "D17": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 392,
+     "comment": "The condition was inverted to `if django_user is None`. Users with a Django account no longer get the change-password form, and a POST to change_password still works only by rebuilding it. Users without an account get AdminPasswordChangeForm(None), which would fail on save. It should remain `is not None`."
+    },
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 417,
+     "comment": "The GET formset is built from the filtered member/nonmember list, but the subs_form POST still binds to the unfiltered `user.subscriptions`. Forms are matched to members by index, so if the user has any owner or moderator role, submitted delivery mode and moderation action are saved to the wrong membership (possibly on another list) and some memberships are never updated. Pass the same filtered list here."
+    }
+   ]
+  },
+  "D12": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/user_forms.py",
+     "line": 204,
+     "comment": "The condition is inverted: `setattr` now runs only when the new value is None or empty. Real changes to moderation_action or delivery_mode are silently dropped (save() still returns True, so success is reported), and the empty values this PR meant to block are the only ones written. It should be `not in (None, \"\")`."
+    },
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 438,
+     "comment": "This redirects after every POST, including when the submitted form is invalid. The bound forms and their errors are discarded, so e.g. a mismatched or weak new password, or an empty display name, just reloads the page with no feedback. Redirect only after a successful save and fall through to `render` otherwise."
+    }
+   ]
+  },
+  "D09": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 520,
+     "comment": "HTTPError from the delete is swallowed with `pass`, then the view redirects to the user list with no message and no log. If Core rejects or fails the deletion, the admin is not told that the account still exists. Show an error message (and log the exception)."
+    }
+   ]
+  },
+  "C07": {
+   "comments": []
+  },
+  "D01": {
+   "comments": [
+    {
+     "file": "src/postorius/templatetags/date_helpers.py",
+     "line": 33,
+     "comment": "parse_datetime returns None for strings that are not in a datetime format, and timezone.is_naive(None) raises AttributeError, which the `except ValueError` does not catch. Such values now crash the page instead of yielding None, and the existing test_invalid_dateimtime ('someraindomstring') fails. Check `dt is not None` before calling is_naive."
+    }
+   ]
+  },
+  "C06": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/system.py",
+     "line": 51,
+     "comment": "Mailman Core treats a ban entry as a regular expression only if it starts with `^`; anything else is matched as a literal address. Accepting any string that `re.compile` accepts therefore still lets through `invalid@`, or a pattern such as `.*@spam\\.com` without `^`. These are saved as bans that never match, while the admin believes the address is banned. Require either a valid email address, or a string starting with `^` that compiles."
+    }
+   ]
+  },
+  "D03": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 509,
+     "comment": "`delete_user` has no access control, unlike `list_users` and `manage_user`, which use `@superuser_required`. Any visitor, including anonymous ones, can GET the confirmation page (disclosing the user) and, with a CSRF token from that page, POST to permanently delete any Mailman user and its linked Django account, including a superuser's. Add `@superuser_required`."
+    }
+   ]
+  },
+  "C16": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 749,
+     "comment": "With `gettext_lazy`, `message` is now a lazy proxy, and `message += _(...)` adds one proxy to another. The proxy forwards this to `str.__add__` with a non-str argument, which raises TypeError on supported Django versions such as 3.2/4.x. Mass subscription without all of pre_verified, pre_confirmed and pre_approved now crashes after the address has already been subscribed. Build the string with eager `gettext`, or convert both parts with `str()`."
+    }
+   ]
+  },
+  "C18": {
+   "comments": []
+  },
+  "D02": {
+   "comments": [
+    {
+     "file": "example_project/settings.py",
+     "line": 300,
+     "comment": "POSTORIUS_API_DEBUG is defined and checked before `from settings_local import *`, so setting POSTORIUS_API_DEBUG = True in settings_local never adds APICountingMiddleware. The new switch only works if settings.py itself is edited. Move this check below the settings_local import."
+    }
+   ]
+  },
+  "C08": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 778,
+     "comment": "This replaces the bound form even when `form.is_valid()` was False. The new unbound form has no errors, and `cleaned_data` lacks the invalid field, while `failed` is empty. For example, submitting with no addresses now re-renders with no error message and discards input. Rebuild the form only inside the `is_valid()` branch, and keep the bound form otherwise."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 771,
+     "comment": "`failed` stores the parsed `address`, not the line the owner entered (the same happens in the `HTTPError` branch above). When `parseaddr` cannot parse a malformed line it returns '', so the entry to be fixed disappears from the textarea. For lines that do parse, such as `John Doe <john@example.com>` failing with an HTTPError, the display name is lost on resubmission. Append `data` instead."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 770,
+     "comment": "The `autofocus` attribute is set on the old form's widget, but that form is then replaced by a new `ListMassSubscription(initial=...)`, so the focus-on-invalid-address behaviour no longer works. Set it on the new form."
+    }
+   ]
+  },
+  "D11": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/fields.py",
+     "line": 127,
+     "comment": "This spelling change also removes the \"Make at least one selection\" check. The custom MultipleChoiceField overrides validate() with `pass`, so `required` is not enforced either: an empty selection is now valid, and the member unsubscribe and held-message moderation views proceed with [] (showing e.g. \"The selected members have been unsubscribed\" or \"messages were accepted\" though nothing happened). Restore the check."
+    }
+   ]
+  },
+  "C15": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 411,
+     "comment": "The GET formset is now built from only member/nonmember subscriptions, but the POST formset still uses the unfiltered `user.subscriptions`. Forms are matched to members by index, so for a user with owner or moderator roles the submitted moderation_action and delivery_mode can be applied to the wrong membership (possibly on another list), and real rows can be left out. Apply the same `filter_memberships_by_roles` call here."
+    }
+   ]
+  },
+  "C17": {
+   "comments": [
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_index.py",
+     "line": 98,
+     "comment": "This assertion cannot fail if the per-list icon is missing: the superuser footnote added in the same change also contains `fa fa-eye-slash`, so the test passes even if unadvertised lists are never marked. Assert on something unique to the row icon, such as its title text 'This list is unadvertised and hidden from non-admins.'."
+    }
+   ]
+  },
+  "D19": {
+   "comments": [
+    {
+     "file": "src/postorius/views/generic.py",
+     "line": 129,
+     "comment": "The ValueError handler for un-ban was changed from showing 'Invalid data: ...' to `pass`. When ban_list.remove raises ValueError, the user is redirected with no success or error message and cannot tell that the un-ban failed. This is a behaviour change unrelated to marking strings for translation; restore the error message."
+    }
+   ]
+  },
+  "C03": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 516,
+     "comment": "Nothing stops a superuser from deleting their own account here. The Users list shows a Delete button on every row, including their own, so one confirmation removes their Django and Mailman accounts, possibly leaving the site with no superuser. Reject the case where `django_user == request.user`."
+    }
+   ]
+  },
+  "C14": {
+   "comments": []
+  },
+  "D07": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 111,
+     "comment": "The condition was inverted from `not in` to `in`. Every valid role now redirects to the 'member' page, which is itself valid, so it redirects forever and no member, owner, moderator or non-member list can be viewed. A misspelled role also no longer redirects. Restore `if role not in self.allowed_roles:`."
+    }
+   ]
+  },
+  "C04": {
+   "comments": []
+  },
+  "D05": {
+   "comments": [
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_domain_index.py",
+     "line": 130,
+     "comment": "The formatting change also weakened this test: `assertEqual(response.status_code, 302)` became `assertTrue(response.status_code)`, which passes for any status, including 403 or 500. A broken domain-owner removal view would no longer be caught. Restore the equality assertion."
+    }
+   ]
+  },
+  "C05": {
+   "comments": []
+  },
+  "D14": {
+   "comments": [
+    {
+     "file": "src/postorius/views/generic.py",
+     "line": 118,
+     "comment": "The `ValueError` from `ban_list.add` is now silently swallowed: the user is redirected with neither a success nor an error message and cannot tell the ban failed. Restore `messages.error(request, _('Invalid data: %s') % e)`. This also has nothing to do with marking strings for translation."
+    }
+   ]
+  },
+  "D20": {
+   "comments": [
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_index.py",
+     "line": 117,
+     "comment": "The assertion was weakened from assertEqual(response.status_code, 200) to assertTrue(response.status_code), which passes for any status, including 404 or 500. It is unrelated to the icon change; restore the check for 200."
+    }
+   ]
+  },
+  "C02": {
+   "comments": []
+  },
+  "C12": {
+   "comments": []
+  },
+  "D23": {
+   "comments": [
+    {
+     "file": "src/postorius/views/domain.py",
+     "line": 171,
+     "comment": "Removing `@login_required` changes behaviour for anonymous users: `superuser_required` raises PermissionDenied, so they now get a 403 instead of being redirected to login. The existing domain owners test (`_test_not_accesible_to_public`, which expects 302) will also fail. This is unrelated to the i18n fix; keep the decorator."
+    }
+   ]
+  },
+  "D13": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 248,
+     "comment": "post() has no owner/superuser check. The view's only guard is UserShowListMembersMixin, which admits anyone allowed to view the roster: moderators by default, and ordinary members when member_roster_visibility is 'members'. Such a user can POST formname=remove_selected and bulk-remove non-members; hiding the button in the template does not prevent this. The member-removal branch above and the add-role path are equally unguarded. Require list owner or superuser for POST and raise PermissionDenied otherwise. The new test_moderator_cannot_remove_selected_nonmembers expects a 403 that nothing here produces."
+    }
+   ]
+  },
+  "D15": {
+   "comments": []
+  },
+  "C10": {
+   "comments": [
+    {
+     "file": "src/postorius/locale/ca/LC_MESSAGES/django.po",
+     "line": 93,
+     "comment": "This change newly marks an existing translation `#, fuzzy`. Fuzzy entries are left out by compilemessages, so users of this language would see the English string instead of the translation they had. The msgid change is only capitalisation or spelling, so the translation is still valid: remove the `#, fuzzy` and `#|` lines (and update \"Mime\" in the msgstr if wanted)."
+    },
+    {
+     "file": "src/postorius/locale/de/LC_MESSAGES/django.po",
+     "line": 102,
+     "comment": "This change newly marks an existing translation `#, fuzzy`. Fuzzy entries are left out by compilemessages, so users of this language would see the English string instead of the translation they had. The msgid change is only capitalisation or spelling, so the translation is still valid: remove the `#, fuzzy` and `#|` lines (and update \"Mime\" in the msgstr if wanted)."
+    },
+    {
+     "file": "src/postorius/locale/de/LC_MESSAGES/django.po",
+     "line": 1063,
+     "comment": "This change newly marks an existing translation `#, fuzzy`. Fuzzy entries are left out by compilemessages, so users of this language would see the English string instead of the translation they had. The msgid change is only capitalisation or spelling, so the translation is still valid: remove the `#, fuzzy` and `#|` lines (and update \"Mime\" in the msgstr if wanted)."
+    },
+    {
+     "file": "src/postorius/locale/de/LC_MESSAGES/django.po",
+     "line": 1091,
+     "comment": "This change newly marks an existing translation `#, fuzzy`. Fuzzy entries are left out by compilemessages, so users of this language would see the English string instead of the translation they had. The msgid change is only capitalisation or spelling, so the translation is still valid: remove the `#, fuzzy` and `#|` lines (and update \"Mime\" in the msgstr if wanted)."
+    },
+    {
+     "file": "src/postorius/locale/es/LC_MESSAGES/django.po",
+     "line": 94,
+     "comment": "This change newly marks an existing translation `#, fuzzy`. Fuzzy entries are left out by compilemessages, so users of this language would see the English string instead of the translation they had. The msgid change is only capitalisation or spelling, so the translation is still valid: remove the `#, fuzzy` and `#|` lines (and update \"Mime\" in the msgstr if wanted)."
+    },
+    {
+     "file": "src/postorius/locale/es/LC_MESSAGES/django.po",
+     "line": 1052,
+     "comment": "This change newly marks an existing translation `#, fuzzy`. Fuzzy entries are left out by compilemessages, so users of this language would see the English string instead of the translation they had. The msgid change is only capitalisation or spelling, so the translation is still valid: remove the `#, fuzzy` and `#|` lines (and update \"Mime\" in the msgstr if wanted)."
+    },
+    {
+     "file": "src/postorius/locale/es/LC_MESSAGES/django.po",
+     "line": 1079,
+     "comment": "This change newly marks an existing translation `#, fuzzy`. Fuzzy entries are left out by compilemessages, so users of this language would see the English string instead of the translation they had. The msgid change is only capitalisation or spelling, so the translation is still valid: remove the `#, fuzzy` and `#|` lines (and update \"Mime\" in the msgstr if wanted)."
+    }
+   ]
+  }
+ }
+}

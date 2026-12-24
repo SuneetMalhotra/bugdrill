@@ -1,0 +1,421 @@
+{
+ "reviewer": "claude-haiku",
+ "items": {
+  "C01": {
+   "comments": []
+  },
+  "C09": {
+   "comments": [
+    {
+     "file": "src/postorius/templates/postorius/lists/held_messages.html",
+     "line": 70,
+     "comment": "The sender link points to list_member_options, which looks the address up with find_members(address=email, role=None)[0] and raises Http404 on IndexError. Held messages are mostly posts from non-members, so for most senders the link leads to a 404 page. Link only when the sender is a member, or make the view handle non-members. The new test only checks for an anchor tag, so it would not catch this."
+    }
+   ]
+  },
+  "C11": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 438,
+     "comment": "The redirect is unconditional inside the POST block, so an invalid submission (mismatched or weak password, invalid address or membership data, invalid user form) now redirects and throws away the bound form's errors. The admin sees no error and the input is lost; before, the page re-rendered with the errors. Redirect only when the submitted form was valid, otherwise render the page with the bound forms."
+    }
+   ]
+  },
+  "D16": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/user_forms.py",
+     "line": 205,
+     "comment": "ManageMemberForm.save() now always returns True, and the early `if not self.changed_data: return False` was removed. ManageMemberFormSet.save() appends every form whose save() is truthy, so every subscription is reported as updated and the 'Successfully updated memberships' message lists all lists on every submit. Each unchanged membership also gets a self.member.save() REST call (line 204). Restore the changed_data early return, or return False when nothing was set."
+    },
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 438,
+     "comment": "The redirect now runs after every POST, including when the bound form is invalid. Validation errors from addresses, subscriptions, user, or password forms are discarded, because the redirect replaces the render() that showed them. The redirect should happen only when the form is valid and saved; invalid forms should fall through to render() so errors show."
+    },
+    {
+     "file": "src/postorius/forms/user_forms.py",
+     "line": 202,
+     "comment": "Filtering out None and \"\" silently drops a field the user changed, with no error and no message. Combined with the always-True return, a submit can report success while nothing was written. Fields that cannot be cleared should be validated, not skipped."
+    }
+   ]
+  },
+  "C20": {
+   "comments": []
+  },
+  "D06": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/system.py",
+     "line": 49,
+     "comment": "The fallback accepts any string that compiles as a regex, so non-email text such as 'invalid@' is still accepted. The removed TODO and the expectedFailure test both required that input to be rejected. This only catches malformed regexes, so the stated requirement (only valid emails or regular expressions) is not met."
+    },
+    {
+     "file": "src/postorius/tests/test_list_forms.py",
+     "line": 524,
+     "comment": "The test input was changed from 'invalid@' to '*@invalid(' and the @unittest.expectedFailure marker was removed. The original case still passes validation, so the test now checks an easier input to get green. Keep the original input and make it fail, or leave it marked as an expected failure until the behaviour is fixed."
+    }
+   ]
+  },
+  "D10": {
+   "comments": [
+    {
+     "file": "src/postorius/templates/postorius/lists/held_messages.html",
+     "line": 70,
+     "comment": "The sender link points at list_member_options, which is wrapped in @list_owner_required. held_messages (list_moderation) is only @list_moderator_required, so moderators can open this page, see the link, and get a 403 when they click it. Show the link only to owners, or otherwise accept the 403 knowingly."
+    },
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+     "line": 87,
+     "comment": "The existing assertEqual(response.status_code, 302) was replaced with assertTrue(response.status_code). That passes for any non-zero status, including 404 and 500, so the check is weaker. Restore the exact expected status; do not loosen an existing assertion to get the change through."
+    }
+   ]
+  },
+  "D18": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 1344,
+     "comment": "The @list_owner_required decorator was removed from list_settings, leaving only @login_required. The view body does no owner check, so any logged-in user can open and submit the settings form for any list. This is an access-control regression unrelated to the gettext change; restore the decorator."
+    },
+    {
+     "file": "src/postorius/doc/news.rst",
+     "line": 34,
+     "comment": "Typo in the closing keyword: 'Clsoes #550' will not close the issue. The entry also says the change translates strings 'in the current language context', which does not describe what gettext_lazy does. Fix both."
+    }
+   ]
+  },
+  "C13": {
+   "comments": []
+  },
+  "C19": {
+   "comments": [
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    },
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    },
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    }
+   ]
+  },
+  "D24": {
+   "comments": [
+    {
+     "file": "src/postorius/models.py",
+     "line": 103,
+     "comment": "Removing the raise and replacing it with `pass` means that when the mailmanclient attribute is missing, all() silently returns None. Callers that iterate over the result will fail later with an unrelated TypeError, and the MailmanApiError that the API-unavailable path relies on is never raised. Keep raising MailmanApiError here."
+    },
+    {
+     "file": "src/postorius/templates/postorius/index.html",
+     "line": 32,
+     "comment": "`{% trans role %}` translates the raw role value, which is lowercase ('owner', 'moderator', 'member', 'nonmember'). The old template displayed 'Owner', 'Moderator', 'Member' and 'Non-member'. The new header shows 'Role: owner' and 'Role: nonmember', which is a visible regression, and 'nonmember' is not a translatable label."
+    }
+   ]
+  },
+  "C21": {
+   "comments": [
+    {
+     "file": "src/postorius/templates/postorius/index.html",
+     "line": 32,
+     "comment": "The template now translates the raw lowercase role values ('owner', 'nonmember', ...) instead of the previous labels ('Owner', 'Moderator', 'Member', 'Non-member'). The visible header text changes, and existing translations keyed on the old labels no longer apply. The new msgids have no translations yet. Keep the old display labels, for example by mapping each role to its own translated label."
+    }
+   ]
+  },
+  "D21": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/fields.py",
+     "line": 70,
+     "comment": "The `if not line: continue` guard was removed. Blank lines in the textarea now become empty strings in the result, so 'a\\n\\nb' yields ['a', '', 'b']. Those empty strings go on to Core as addresses for acceptable_aliases and the *_these_nonmembers fields. Restore the skip for blank lines."
+    },
+    {
+     "file": "tox.ini",
+     "line": 2,
+     "comment": "django40 is added to deps but not to envlist, so a plain `tox` run never tests Django 4.0. Add 40 to the django factors in envlist, for example django{22,31,32,40,-latest}."
+    }
+   ]
+  },
+  "D22": {
+   "comments": [
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 130,
+     "comment": "The wildcard condition was inverted from 'not in' to 'in'. Plain search terms are no longer wrapped in *...*, so a partial-address search for q=foo no longer matches foo@example.com. Restore the original 'not in' check."
+    },
+    {
+     "file": "withheld",
+     "line": null,
+     "comment": "Withheld until the Postorius maintainers have been asked about it."
+    }
+   ]
+  },
+  "D08": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 708,
+     "comment": "Removing @login_required is a regression. list_owner_required raises PermissionDenied for anonymous users instead of redirecting them to the login page, so logged-out visitors now get a 403 on this URL. Keep @login_required."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 769,
+     "comment": "The autofocus on the email field is set here, but the form is replaced at line 777 with a new unbound instance, so this attribute is discarded. The explicit comment about returning focus to the email field no longer does what it says."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 777,
+     "comment": "This runs whether or not form.is_valid() passed. If the submitted form is invalid (for example, the emails field is empty), the validation errors are dropped and the owner gets a blank form with no message. The fix should only rebuild the form with the failed addresses when the form was valid, and keep the bound form otherwise."
+    }
+   ]
+  },
+  "D04": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/domain_forms.py",
+     "line": 83,
+     "comment": "The reformat turned the `raise forms.ValidationError(...)` in DomainForm.clean_mail_host into `pass`. Invalid mail hosts now pass validation silently and get saved. This is a behaviour change in a formatting-only PR, and it removes the only check on the domain's mail_host. Restore the raise, and keep the message that was there before."
+    }
+   ]
+  },
+  "D17": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 390,
+     "comment": "The condition was inverted from `is not None` to `is None`. The admin password-change form is now built only when the Django user does not exist, and skipped when it does, so the Change password form disappears for real accounts. The `is None` change is unrelated to filtering subscriptions. Revert it to `is not None`."
+    }
+   ]
+  },
+  "D12": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/user_forms.py",
+     "line": 204,
+     "comment": "The condition is inverted. Only None or empty values are written back to the member, so real changes (for example a new delivery_mode or moderation_action) are silently dropped. save() still returns True, which is why the 'updated' test passes. It should skip only None/empty values: if updated not in (None, '')."
+    },
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 438,
+     "comment": "This redirect runs for every POST, including when a form is invalid. The bound forms and their validation errors are discarded, so a failed address, subscription or password update shows the user no error. Redirect only after a successful save and otherwise render the page with the bound forms."
+    }
+   ]
+  },
+  "D09": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 519,
+     "comment": "The HTTPError from user.delete() is swallowed with `pass`, and the view then redirects with no message. If Core refuses the delete, the superuser sees nothing and assumes it worked. Show an error (messages.error with e.reason) in this branch and add a test for the failure path."
+    }
+   ]
+  },
+  "C07": {
+   "comments": []
+  },
+  "D01": {
+   "comments": [
+    {
+     "file": "src/postorius/templatetags/date_helpers.py",
+     "line": 33,
+     "comment": "Django's parse_datetime returns None (it does not raise) for strings that match neither ISO format nor its regex. In that case timezone.is_naive(None) calls None.utcoffset() and raises AttributeError. The ValueError handler does not catch it, so the template filter crashes the page where it used to render the value unchanged. Check for None before making the datetime aware, and return the original value in that case."
+    }
+   ]
+  },
+  "C06": {
+   "comments": []
+  },
+  "D03": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 509,
+     "comment": "delete_user has no @superuser_required decorator, unlike list_users and manage_user. Any visitor, including an anonymous one, can GET the confirmation page or POST to /users/<id>/delete and delete a Mailman user and the matching Django account. Add @superuser_required (and @login_required, as the neighbouring views use) before this def."
+    }
+   ]
+  },
+  "C16": {
+   "comments": []
+  },
+  "C18": {
+   "comments": []
+  },
+  "D02": {
+   "comments": []
+  },
+  "C08": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 778,
+     "comment": "The form is rebuilt as an unbound form with initial data on every POST. For an invalid submission, form.errors is discarded, so field validation errors (not just per-address messages) are never shown. cleaned_data is also partial there, and initial['emails'] becomes []. Only re-initialise when the form was valid, and keep the bound form otherwise so its errors still render."
+    },
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 770,
+     "comment": "This sets autofocus on the email field of the old form, but the form is replaced at line 778 with a new one, so the autofocus is never rendered. The comment says the focus should return to the email field, so this is a regression. Set the attribute on the new form's emails widget, or drop the code and the comment."
+    }
+   ]
+  },
+  "D11": {
+   "comments": [
+    {
+     "file": "src/postorius/forms/fields.py",
+     "line": 127,
+     "comment": "This change deletes the 'Make at least one selection' check from MultipleChoiceForm.clean_choices. It is not part of a spelling fix. MultipleChoiceField.validate is overridden to pass, so this check was the only thing rejecting an empty selection. Now an empty submit is valid: the member-unsubscribe view (list.py ~line 144) reports 'The selected members have been unsubscribed' having changed nothing, and the moderation view reports accepted/rejected/discarded for zero messages. Restore the check (or move it into a clean method that still raises) and drop it from this PR."
+    }
+   ]
+  },
+  "C15": {
+   "comments": [
+    {
+     "file": "src/postorius/views/user.py",
+     "line": 411,
+     "comment": "The GET path (line 386) shows only member and nonmember memberships, but the POST path builds the formset from the unfiltered user.subscriptions. ManageMemberFormSet maps form i to members[i], so submitted form-0 values are applied to user.subscriptions[0], which can be an owner or moderator membership, and the rows no longer line up. This can change delivery settings on the wrong list. Build the filtered list once and use it in both places."
+    }
+   ]
+  },
+  "C17": {
+   "comments": [
+    {
+     "file": "src/postorius/templates/postorius/index.html",
+     "line": 105,
+     "comment": "aria-label is set on a bare <span> with no role. ARIA does not allow aria-label on a generic element, so most screen readers will ignore it. The PR says the icon is accessible, but this label may never be announced. Give the element a role such as role=\"img\" or use visually hidden text instead."
+    },
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_index.py",
+     "line": 98,
+     "comment": "This assertion can't fail for the new feature. The footnote under the table already renders `fa fa-eye-slash` for superusers (index.html line 145), so the check passes even if the per-list eye-slash icon is removed. Assert on the icon inside the list row, for example by checking the markup next to the unadvertised list's name."
+    }
+   ]
+  },
+  "D19": {
+   "comments": [
+    {
+     "file": "src/postorius/views/generic.py",
+     "line": 129,
+     "comment": "The ValueError handler for un-ban was changed from messages.error(...) to `pass`. An invalid un-ban now redirects with no feedback at all. Restore the error message. This PR is about translation markup and should not change error reporting."
+    }
+   ]
+  },
+  "C03": {
+   "comments": []
+  },
+  "C14": {
+   "comments": []
+  },
+  "D07": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 111,
+     "comment": "The condition is inverted. The comment says it should redirect an unknown role, but `if role in self.allowed_roles` now redirects every valid role (owner, moderator, member, nonmember) and renders the page for invalid ones. The check must be `not in`, as it was before this PR. The 'typos' PR should not change behaviour."
+    }
+   ]
+  },
+  "C04": {
+   "comments": []
+  },
+  "D05": {
+   "comments": [
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_domain_index.py",
+     "line": 130,
+     "comment": "assertEqual(response.status_code, 302) was changed to assertTrue(response.status_code), which passes for any non-zero status, so the test no longer checks the redirect. A formatting PR should not weaken an assertion. Restore assertEqual(..., 302). The assertTrue(len(self.domain.owners), 2) on the next line is also always true for a non-empty list and should be assertEqual."
+    },
+    {
+     "file": "setup.py",
+     "line": 44,
+     "comment": "The project URL has a leading space (' https://gitlab.com/mailman/postorius'). This line was reformatted in this PR anyway, and the space will end up in the package metadata URL. Remove it."
+    }
+   ]
+  },
+  "C05": {
+   "comments": []
+  },
+  "D14": {
+   "comments": [
+    {
+     "file": "src/postorius/views/generic.py",
+     "line": 118,
+     "comment": "The ValueError handler was changed from an error message to 'pass', so a failed ban is silently dropped and the user is redirected with no feedback. This removes an error report, which the PR title ('mark strings only for translation') does not describe. Restore the messages.error call with its translated string."
+    }
+   ]
+  },
+  "D20": {
+   "comments": [
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_index.py",
+     "line": 117,
+     "comment": "The status check was weakened from assertEqual(..., 200) to assertTrue(response.status_code). Any non-zero status now passes, including a 500, so the test no longer checks that the page renders. Restore assertEqual(response.status_code, 200)."
+    },
+    {
+     "file": "src/postorius/templates/postorius/index.html",
+     "line": 105,
+     "comment": "The icon's accessible name is set with aria-label on a bare span with no role. Screen readers generally ignore aria-label on a generic element, so the 'Private list' label is not announced. The title is also not reliably read and is not keyboard-reachable. The PR says the tooltip is accessible, so add a role (for example role=\"img\") or visually hidden text."
+    }
+   ]
+  },
+  "C02": {
+   "comments": [
+    {
+     "file": "src/postorius/middleware.py",
+     "line": 99,
+     "comment": "The counter is cleared only after get_response() returns normally. If the view raises, the reset is skipped and the next request logs the previous request's API calls too. Clear it before get_response(), or in a try/finally, so each response counts only its own calls."
+    }
+   ]
+  },
+  "C12": {
+   "comments": []
+  },
+  "D23": {
+   "comments": [
+    {
+     "file": "src/postorius/views/domain.py",
+     "line": 171,
+     "comment": "The @login_required decorator was removed from domain_owners. This is unrelated to the i18n change. superuser_required does not redirect anonymous users to login; it raises PermissionDenied, so anonymous visitors now get a 403 instead of the login redirect every other superuser view gives. Restore @login_required above @superuser_required."
+    }
+   ]
+  },
+  "D13": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 192,
+     "comment": "Nothing here checks that the requester is a list owner or superuser before removing non-members. post() reaches this branch with only the UserShowListMembersMixin test (roster visibility), so any user who can see the nonmember roster can delete entries. The PR says owners and superusers only, and the template hides the button for others, but the server does not enforce it. The 403 test for testmoderator only passes if the default visibility hides the roster from moderators. Add an explicit owner/superuser check to the nonmember removal path."
+    }
+   ]
+  },
+  "D15": {
+   "comments": [
+    {
+     "file": "src/postorius/views/list.py",
+     "line": 1633,
+     "comment": "formataddr was replaced by plain string concatenation. Nothing RFC 2047-decodes the name, so an encoded-word display_name would still be shown encoded, which may not meet the PR's goal. Concatenation also drops the RFC 5322 quoting that formataddr gave to names with commas or special characters, so 'Doe, John' becomes ambiguous. If display_name is set and email is None, the + operator raises TypeError. Decode the name explicitly, then use formataddr on the decoded value."
+    },
+    {
+     "file": "src/postorius/tests/mailman_api_tests/test_list_moderation.py",
+     "line": 278,
+     "comment": "The status check was weakened from assertEqual(resp.status_code, 200) to assertTrue(resp.status_code), which passes for any non-zero status, including 404 or 500. Restore the 200 assertion rather than loosening the check."
+    }
+   ]
+  },
+  "C10": {
+   "comments": []
+  }
+ }
+}
