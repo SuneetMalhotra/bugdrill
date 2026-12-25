@@ -100,7 +100,9 @@ test('the checkout holds the planted code, no history and no hint', async () => 
   const d = buildDrills(repo, { count: 10, perCommit: 10 }).drills.find((x) => x.plant.cls === 'auth-removed');
   await withCheckout(repo, d, async (dir) => {
     assert.ok(!existsSync(join(dir, '.git')));
-    assert.doesNotMatch(dir, /drill|plant|bug/i);
+    // mkdtemp adds six random characters, which can spell anything, "BUG" included.
+    assert.match(dir, /review-\w{6}$/);
+    assert.doesNotMatch(dir.slice(0, -6), /drill|plant|bug/i);
     assert.doesNotMatch(readFileSync(join(dir, 'cart.js'), 'utf8'), /isAdmin/);
   });
 });
