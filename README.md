@@ -2,7 +2,7 @@
 
 **A fire drill for your AI code reviewer.** BugDrill takes pull requests your team already merged, adds one realistic bug to each copy, and has your reviewer review them without being told. You learn what it catches, what it misses, and which kinds of change still need a person.
 
-Status: first version, private. Tested on one application with two reviewers ([results](docs/FIRST_RUN.md)).
+Status: first version. Tested on one application with two reviewers ([results](docs/FIRST_RUN.md)).
 
 ## Try it
 
@@ -53,6 +53,16 @@ It exits 1 when more than that many earlier catches were lost. Model reviewers v
 
 It works on JavaScript, TypeScript and Python. [docs/METHOD.md](docs/METHOD.md) explains the scoring and its limits.
 
+## Related
+
+[healguard](https://github.com/SuneetMalhotra/healguard) asks the same question about test repairs: did the AI's fix make a UI test pass by checking the wrong thing, or by checking less? BugDrill measures the reviewer; healguard checks each repair.
+
+The two were checked against each other on one kind of weakening. BugDrill's `test-weakened` plant was applied, one at a time, to every place it fits in the tests of Mailman, Postorius and healguard. healguard 1.0's diff audit flagged all 2,853 as high severity. That shows it handles this simple change, not every way a test can be weakened, and it says nothing about false alarms. To repeat it: `node scripts/healguard-check.js path/to/healguard path/to/repo` (build healguard first).
+
 ## Develop
 
 `npm test` runs the tests.
+
+## License
+
+MIT. The excerpts of Postorius in `docs/first-run/` belong to its authors and stay under its license (GPLv3, according to its package metadata).
