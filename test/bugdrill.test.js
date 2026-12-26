@@ -7,7 +7,7 @@ import { before, test } from 'node:test';
 import { buildDrills } from '../src/drill.js';
 import { assignNames, exportBranches, exportFolders, importReviews } from '../src/exchange.js';
 import { applyPlant, findPlants, mask } from '../src/plants.js';
-import { extractJson, normaliseComments, parseReviewer, reviewItem } from '../src/reviewers.js';
+import { extractJson, normaliseComments, parseReviewer, reviewItem, runCommand } from '../src/reviewers.js';
 import { folderJudge, matchByPlace, readVerdict, scoreRun } from '../src/score.js';
 import { catchesNeeded, compare, standing, summarise, wilson } from '../src/stats.js';
 import { itemDiff, withCheckout } from '../src/workspace.js';
@@ -115,6 +115,21 @@ test('a review that fails or cannot be read is an error, never an empty review',
   await assert.rejects(reviewItem(repo, d, parseReviewer('cmd:exec sleep 5'), opts), /no answer after/);
   assert.deepEqual((await reviewItem(repo, d, parseReviewer('cmd:echo "[]"'), opts)).comments, []);
   assert.throws(() => normaliseComments([{ line: 1 }]), /no file/);
+});
+
+test('a review that times out stops everything it started', async () => {
+  const late = join(mkdtempSync(join(tmpdir(), 'bd-late-')), 'late');
+  const started = Date.now();
+  await assert.rejects(runCommand(parseReviewer(`cmd:sleep 1; echo late > ${late}`), { input: '', timeoutMs: 200 }), /no answer after/);
+  await assert.rejects(runCommand(parseReviewer(`cmd:(sleep 1; echo late > ${late}) | cat`), { input: '', timeoutMs: 200 }), /no answer after/);
+  await new Promise((done) => setTimeout(done, 1300 - (Date.now() - started) + 400));
+  assert.ok(!existsSync(late));
+});
+
+test('a long reply full of brackets is read quickly', () => {
+  const started = Date.now();
+  assert.deepEqual(extractJson(`${'see a[0] and '.repeat(4000)}[{"file":"a]\\"["}]`, '['), [{ file: 'a]"[' }]);
+  assert.ok(Date.now() - started < 2000);
 });
 
 test('reads JSON inside prose and GitHub API comments', () => {

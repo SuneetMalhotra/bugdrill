@@ -6,7 +6,7 @@ import { buildDrills, rng, shuffle } from '../src/drill.js';
 import { exportBranches, exportFolders, importReviews } from '../src/exchange.js';
 import { CLASSES } from '../src/plants.js';
 import { reportHtml } from '../src/report.js';
-import { parseReviewer, pool, reviewItem } from '../src/reviewers.js';
+import { parseReviewer, pool, reviewItem, stopAll } from '../src/reviewers.js';
 import { commandJudge, folderJudge, scoreRun } from '../src/score.js';
 import { compare, summarise } from '../src/stats.js';
 
@@ -115,6 +115,8 @@ const commands = {
     if (c.lost.length > number('max-lost')) process.exitCode = 1;
   },
 };
+
+for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.on(signal, () => { stopAll(); process.exit(code); });
 
 try {
   if (o.help || !positionals.length) console.log(HELP);

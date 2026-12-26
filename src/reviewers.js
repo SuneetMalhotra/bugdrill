@@ -24,16 +24,28 @@ export function parseReviewer(spec) {
   throw new Error(`Unknown reviewer "${spec}". Use claude, claude:<model> or cmd:<shell command>.`);
 }
 
+const running = new Set();
+
+/** Stops a command and everything it started: killing only the shell would leave the reviewer working, and billing. */
+function stop(child) {
+  try { process.kill(-child.pid, 'SIGKILL'); } catch { /* already gone */ }
+}
+
+/** Commands run in their own process groups, so Ctrl-C doesn't reach them by itself. */
+export const stopAll = () => running.forEach(stop);
+
 export function runCommand({ file, args }, { input, cwd, timeoutMs }) {
   return new Promise((resolve, reject) => {
-    const child = spawn(file, args, { cwd, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(file, args, { cwd, stdio: ['pipe', 'pipe', 'pipe'], detached: true });
+    running.add(child);
     let out = ''; let err = '';
-    const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error(`no answer after ${timeoutMs / 1000}s`)); }, timeoutMs);
+    const timer = setTimeout(() => { stop(child); reject(new Error(`no answer after ${timeoutMs / 1000}s`)); }, timeoutMs);
     child.stdout.on('data', (d) => { out += d; });
     child.stderr.on('data', (d) => { err += d; });
     child.stdin.on('error', () => {}); // a command that ignores its input closes the pipe early
-    child.on('error', (e) => { clearTimeout(timer); reject(e); });
+    child.on('error', (e) => { running.delete(child); clearTimeout(timer); reject(e); });
     child.on('close', (code) => {
+      running.delete(child);
       clearTimeout(timer);
       if (code === 0) resolve(out); else reject(new Error(`exit ${code}: ${(err || out).trim().slice(-300)}`));
     });
@@ -41,21 +53,31 @@ export function runCommand({ file, args }, { input, cwd, timeoutMs }) {
   });
 }
 
+/** Where the JSON value that starts at `start` ends, or -1. Valid JSON can only end at its own closing bracket. */
+function valueEnd(text, start) {
+  let depth = 0;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') { while (++i < text.length && text[i] !== '"') if (text[i] === '\\') i++; } else if (c === '[' || c === '{') depth++;
+    else if ((c === ']' || c === '}') && --depth === 0) return i;
+  }
+  return -1;
+}
+
 /**
  * Finds the answer in a model's reply: the longest span that parses as a list of objects ('[')
  * or as an object ('{'). The longest one, so that "items[]" in a sentence isn't read as "no comments".
  */
 export function extractJson(text, open) {
-  const close = open === '[' ? ']' : '}';
   const fits = (v) => open === '{' || v.every((x) => x !== null && typeof x === 'object');
   let best = null;
   for (let start = text.indexOf(open); start >= 0; start = text.indexOf(open, start + 1)) {
-    for (let end = text.lastIndexOf(close); end > start && end - start > (best?.length ?? 0); end = text.lastIndexOf(close, end - 1)) {
-      try {
-        const value = JSON.parse(text.slice(start, end + 1));
-        if (fits(value)) { best = { value, length: end - start }; break; }
-      } catch { /* not JSON; try a shorter span */ }
-    }
+    const end = valueEnd(text, start);
+    if (end - start <= (best?.length ?? 0)) continue;
+    try {
+      const value = JSON.parse(text.slice(start, end + 1));
+      if (fits(value)) best = { value, length: end - start };
+    } catch { /* not JSON */ }
   }
   if (!best) throw new Error('the reply had no readable JSON');
   return best.value;
