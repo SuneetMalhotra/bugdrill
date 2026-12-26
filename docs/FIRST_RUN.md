@@ -19,3 +19,5 @@ Both missed the same two, each hidden in new code: a debug setting that turns on
 **What this doesn't show.** The two reviewers can't be ranked: a one-drill difference is well within chance. No kind of change is cleared, because 4 or 5 drills each is too few. The judge and the reviewers are models from the same company. No commercial review bot was tested.
 
 Quick scoring by place and keywords gave 20 and 21. It credited one comment about a different problem on the same line, and missed credit for both reviewers on a removed permission check they had reported at another line.
+
+**Raw data.** The drills, reviews and scores are in [first-run/](first-run/). The text of five comments per reviewer is withheld until the Postorius maintainers have been asked about it. The scores are unchanged.
